@@ -26,15 +26,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .hero { line-height: 0; }
+  .hero { line-height: 0; background: var(--off-white); }
 
+  /* Keep the photo's shape (2:1) rather than stretching it edge to edge,
+     so the whole building and a good band of sky stay in view */
   .hero-img {
     display: block;
-    width: 100%;
-    height: clamp(240px, 50vh, 540px);
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
-    /* crop from the lawn rather than the sky */
-    object-position: center 22%;
+    object-position: center 30%;
   }
 
   .welcome {
