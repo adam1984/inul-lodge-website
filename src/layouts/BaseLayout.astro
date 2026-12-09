@@ -25,9 +25,14 @@ const currentPath = Astro.url.pathname;
         <img src="/inul-crest.jpg" alt="Isaac Newton University Lodge crest" class="title-crest" />
         <span class="title-text">Isaac Newton University Lodge <span class="title-sep">&ndash;</span> <span class="title-no">No. 859</span></span>
       </a>
-      <a href="https://www.cam.ac.uk" target="_blank" rel="noopener noreferrer" class="nav-cam-link" aria-label="University of Cambridge">
-        <img src="/cambridge-shield.svg" alt="University of Cambridge" class="nav-cam-crest" />
-      </a>
+      <div class="title-crests">
+        <a href="https://pglcambs.org.uk/" target="_blank" rel="noopener noreferrer" class="nav-cam-link" aria-label="Provincial Grand Lodge of Cambridgeshire">
+          <img src="/pgl-cambs-crest.svg" alt="Provincial Grand Lodge of Cambridgeshire" class="nav-cam-crest" />
+        </a>
+        <a href="https://www.cam.ac.uk" target="_blank" rel="noopener noreferrer" class="nav-cam-link" aria-label="University of Cambridge">
+          <img src="/cambridge-shield.svg" alt="University of Cambridge" class="nav-cam-crest" />
+        </a>
+      </div>
     </div>
   </header>
 
@@ -117,7 +122,7 @@ const currentPath = Astro.url.pathname;
 
   /* crest + title sit in the centre column; the Cambridge shield sits on the right */
   .title-brand { grid-column: 2; }
-  .nav-cam-link { grid-column: 3; justify-self: end; }
+  .title-crests { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 0.9rem; }
 
   .title-brand { text-decoration: none; display: flex; align-items: center; gap: 1rem; color: var(--navy); }
   .title-crest { height: 76px; width: auto; border-radius: 4px; }
@@ -181,6 +186,7 @@ const currentPath = Astro.url.pathname;
     .title-inner { padding: 0.7rem 1rem; grid-template-columns: 0 auto 1fr; gap: 0.75rem; }
     .title-crest { height: 52px; }
     .nav-cam-crest { height: 40px; }
+    .title-crests { gap: 0.5rem; }
     .nav-hamburger { display: block; text-align: center; }
     .nav-links { display: none; flex-direction: column; gap: 0; padding-bottom: 0.5rem; text-align: center; }
     #nav-toggle:checked ~ .nav-links { display: flex; }
