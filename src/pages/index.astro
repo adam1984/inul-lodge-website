@@ -39,6 +39,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     object-position: center 30%;
   }
 
+  /* On screens wider than the photo, soften its left and right edges into the background */
+  @media (min-width: 1100px) {
+    .hero-img {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+              mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+    }
+  }
+
   .welcome {
     background: var(--white);
     border-top: 4px solid var(--gold);
