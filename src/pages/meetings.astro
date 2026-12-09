@@ -20,6 +20,15 @@ function getNthWeekday(year: number, month: number, weekday: number, n: number):
   throw new Error('Date not found');
 }
 
+// YYYY-MM-DD, used to work out whether a meeting has already happened
+function isoDate(date: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+// A meeting counts as past once its day is over (checked at build time, and again in the visitor's browser below)
+const todayIso = isoDate(new Date());
+
 function fmt(date: Date): string {
   return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
@@ -37,12 +46,14 @@ const terms = [
         label: "Installation Meeting",
         rule: "Last Tuesday in October",
         date: fmt(getNthWeekday(2025, 10, TUE, -1)),
+        iso: isoDate(getNthWeekday(2025, 10, TUE, -1)),
         note: "The annual Installation of the Worshipful Master.",
       },
       {
         label: "Regular Meeting",
         rule: "First Saturday in December",
         date: fmt(getNthWeekday(2025, 12, SAT, 1)),
+        iso: isoDate(getNthWeekday(2025, 12, SAT, 1)),
       },
     ],
   },
@@ -54,11 +65,13 @@ const terms = [
         label: "Regular Meeting",
         rule: "Last Tuesday in January",
         date: fmt(getNthWeekday(2026, 1, TUE, -1)),
+        iso: isoDate(getNthWeekday(2026, 1, TUE, -1)),
       },
       {
         label: "Regular Meeting",
         rule: "First Saturday in March",
         date: fmt(getNthWeekday(2026, 3, SAT, 1)),
+        iso: isoDate(getNthWeekday(2026, 3, SAT, 1)),
       },
     ],
   },
@@ -70,11 +83,13 @@ const terms = [
         label: "Regular Meeting",
         rule: "Last Saturday in April",
         date: fmt(getNthWeekday(2026, 4, SAT, -1)),
+        iso: isoDate(getNthWeekday(2026, 4, SAT, -1)),
       },
       {
         label: "Regular Meeting",
         rule: "Second Tuesday in June",
         date: fmt(getNthWeekday(2026, 6, TUE, 2)),
+        iso: isoDate(getNthWeekday(2026, 6, TUE, 2)),
       },
     ],
   },
@@ -105,7 +120,7 @@ const terms = [
               <li class="meeting-item">
                 <div class="meeting-row">
                   <span class="meeting-rule">{meeting.rule}</span>
-                  <span class="meeting-date">{meeting.date}</span>
+                  <span class:list={['meeting-date', { past: meeting.iso < todayIso }]} data-date={meeting.iso}>{meeting.date}</span>
                 </div>
                 <div class="meeting-label">{meeting.label}</div>
                 {meeting.note && <p class="meeting-note">{meeting.note}</p>}
@@ -119,6 +134,16 @@ const terms = [
   </div>
 
 </BaseLayout>
+
+<script>
+  // Re-check in the browser so dates get struck through even if the site hasn't been rebuilt since
+  const p = (n: number) => String(n).padStart(2, '0');
+  const now = new Date();
+  const today = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+  document.querySelectorAll<HTMLElement>('.meeting-date[data-date]').forEach(el => {
+    el.classList.toggle('past', (el.dataset.date ?? '') < today);
+  });
+</script>
 
 <style>
   .map-link {
@@ -194,6 +219,13 @@ const terms = [
     font-size: 0.95rem;
     color: var(--cambridge-dark);
     font-weight: 700;
+  }
+
+  .meeting-date.past {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    color: var(--text-muted);
+    font-weight: 400;
   }
 
   .meeting-label {
