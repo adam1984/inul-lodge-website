@@ -31,9 +31,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .hero-img {
     display: block;
     width: 100%;
-    height: clamp(260px, 58vh, 620px);
+    height: clamp(240px, 50vh, 540px);
     object-fit: cover;
-    object-position: center;
+    /* crop from the lawn rather than the sky */
+    object-position: center 22%;
   }
 
   .welcome {
