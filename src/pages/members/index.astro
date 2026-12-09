@@ -75,10 +75,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .login-card h1 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.72rem;
     color: var(--navy);
-    letter-spacing: 0.06em;
+    letter-spacing: -0.015em;
     margin-bottom: 0.25rem;
+    line-height: 1.15;
   }
 
   .login-sub {
@@ -92,11 +93,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .field { display: flex; flex-direction: column; gap: 0.4rem; }
 
   .field label {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--navy);
+    font-weight: 500;
   }
 
   .field input {
@@ -125,13 +127,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     padding: 0.8rem;
     background: var(--navy);
     color: var(--white);
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.9rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     border: none;
     cursor: pointer;
     transition: background 0.2s;
+    font-weight: 500;
   }
 
   .login-btn:hover { background: var(--gold); color: var(--navy); }

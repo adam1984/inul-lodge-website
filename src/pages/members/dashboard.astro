@@ -89,10 +89,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .card h3 {
     font-family: var(--font-heading);
-    font-size: 1rem;
+    font-size: 1.15rem;
     color: var(--navy);
-    letter-spacing: 0.05em;
+    letter-spacing: -0.015em;
     margin-bottom: 0.5rem;
+    line-height: 1.15;
   }
 
   .card p {
@@ -108,12 +109,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     background: transparent;
     border: 1px solid var(--navy);
     color: var(--navy);
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.8rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.2s;
+    font-weight: 500;
   }
 
   .logout-btn:hover { background: var(--navy); color: var(--white); }

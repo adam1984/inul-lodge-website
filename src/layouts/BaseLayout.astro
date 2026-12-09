@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname;
   <meta name="description" content={description} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="/inul-crest.jpg" />
 </head>
 <body>
@@ -62,22 +62,29 @@ const currentPath = Astro.url.pathname;
   :root {
     --cambridge-blue: #8EE8D8;
     --cambridge-dark: #5dbdad;
-    --navy: #1a2744;
-    --gold: #c9a84c;
-    --gold-light: #e8c97a;
+    --navy: #002147;
+    --navy-deep: #001C38;
+    --gold: #F5BF3B;
+    --gold-light: #f8d27a;
+    --link: #0072CF;
     --white: #ffffff;
     --off-white: #f8f5ef;
-    --text: #2c2c2c;
-    --text-muted: #666;
-    --font-display: 'Cinzel Decorative', serif;
-    --font-heading: 'Cinzel', serif;
-    --font-body: 'Lato', sans-serif;
+    --text: #001C38;
+    --text-muted: #4a5a6e;
+    /* Free stand-ins for the Provincial fonts: Newsreader for F37 Wicklow, Cabin for P22 Underground */
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-heading: 'Newsreader', Georgia, serif;
+    --font-ui: 'Cabin', sans-serif;
+    --font-body: 'Cabin', sans-serif;
   }
 
   html { scroll-behavior: smooth; }
 
   body {
     font-family: var(--font-body);
+    font-size: 1.075rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
     color: var(--text);
     background: var(--off-white);
     display: flex;
@@ -86,6 +93,9 @@ const currentPath = Astro.url.pathname;
   }
 
   main { flex: 1; }
+
+  h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+  h1 { font-optical-sizing: auto; }
 
   /* NAV */
   header {
@@ -116,10 +126,11 @@ const currentPath = Astro.url.pathname;
 
   .nav-brand-text {
     font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 500;
     color: var(--text);
-    letter-spacing: 0.05em;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 
   .nav-links {
@@ -131,13 +142,13 @@ const currentPath = Astro.url.pathname;
   .nav-links a {
     color: var(--text);
     text-decoration: none;
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    letter-spacing: -0.005em;
     padding: 0.25rem 0;
     border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
+    font-weight: 500;
   }
 
   .nav-links a:hover,
@@ -175,10 +186,11 @@ const currentPath = Astro.url.pathname;
 
   .page-header h1 {
     font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1.72rem, 4vw, 2.88rem);
     color: var(--navy);
-    letter-spacing: 0.08em;
+    letter-spacing: -0.015em;
     margin-bottom: 0.5rem;
+    line-height: 1.15;
   }
 
   .page-header p {
@@ -209,8 +221,9 @@ const currentPath = Astro.url.pathname;
   .footer-name {
     font-family: var(--font-heading);
     color: var(--gold);
-    font-size: 1rem;
-    letter-spacing: 0.05em;
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 
   .footer-sub { font-size: 0.85rem; }

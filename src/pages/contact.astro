@@ -101,10 +101,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .contact-info h2, .contact-form-wrap h2 {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
+    font-size: 1.49rem;
     color: var(--navy);
-    letter-spacing: 0.06em;
+    letter-spacing: -0.015em;
     margin-bottom: 1rem;
+    line-height: 1.15;
   }
 
   .contact-info > p {
@@ -120,12 +121,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .info-block h3 {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.8rem;
     color: var(--cambridge-dark);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     margin-bottom: 0.3rem;
+    font-weight: 500;
   }
 
   .info-block p, .info-block address {
@@ -141,11 +143,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .field { display: flex; flex-direction: column; gap: 0.4rem; }
 
   .field label {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.8rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--navy);
+    font-weight: 500;
   }
 
   .required { color: #c0392b; }
@@ -178,14 +181,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     padding: 0.8rem 2rem;
     background: var(--navy);
     color: var(--white);
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.85rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     border: none;
     cursor: pointer;
     transition: background 0.2s;
     align-self: flex-start;
+    font-weight: 500;
   }
 
   .submit-btn:hover { background: var(--gold); color: var(--navy); }
