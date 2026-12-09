@@ -33,72 +33,88 @@ function fmt(date: Date): string {
   return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-// 2025/2026 academic year dates
+// 2026/2027 Masonic year.
+// `usual` is the standing rule; `date` is the actual date. Where they differ
+// (dates moved to fit other lodges using the hall) the page says so.
 // weekdays: 2=Tuesday, 6=Saturday
 const TUE = 2, SAT = 6;
 
-const terms = [
+type Meeting = { label: string; rule: string; usual: Date; date: Date; note?: string };
+
+const raw: { name: string; meetings: Meeting[] }[] = [
   {
     name: "Michaelmas Term",
-    year: "2025",
     meetings: [
       {
         label: "Installation Meeting",
         rule: "Last Tuesday in October",
-        date: fmt(getNthWeekday(2025, 10, TUE, -1)),
-        iso: isoDate(getNthWeekday(2025, 10, TUE, -1)),
+        usual: getNthWeekday(2026, 10, TUE, -1),
+        date: new Date(2026, 9, 31),
         note: "The annual Installation of the Worshipful Master.",
       },
       {
         label: "Regular Meeting",
         rule: "First Saturday in December",
-        date: fmt(getNthWeekday(2025, 12, SAT, 1)),
-        iso: isoDate(getNthWeekday(2025, 12, SAT, 1)),
+        usual: getNthWeekday(2026, 12, SAT, 1),
+        date: new Date(2026, 11, 5),
       },
     ],
   },
   {
     name: "Lent Term",
-    year: "2026",
     meetings: [
       {
         label: "Regular Meeting",
         rule: "Last Tuesday in January",
-        date: fmt(getNthWeekday(2026, 1, TUE, -1)),
-        iso: isoDate(getNthWeekday(2026, 1, TUE, -1)),
+        usual: getNthWeekday(2027, 1, TUE, -1),
+        date: new Date(2027, 0, 26),
       },
       {
         label: "Regular Meeting",
         rule: "First Saturday in March",
-        date: fmt(getNthWeekday(2026, 3, SAT, 1)),
-        iso: isoDate(getNthWeekday(2026, 3, SAT, 1)),
+        usual: getNthWeekday(2027, 3, SAT, 1),
+        date: new Date(2027, 2, 6),
       },
     ],
   },
   {
     name: "Easter Term",
-    year: "2026",
     meetings: [
       {
         label: "Regular Meeting",
         rule: "Last Saturday in April",
-        date: fmt(getNthWeekday(2026, 4, SAT, -1)),
-        iso: isoDate(getNthWeekday(2026, 4, SAT, -1)),
+        usual: getNthWeekday(2027, 4, SAT, -1),
+        date: new Date(2027, 3, 24),
       },
       {
         label: "Regular Meeting",
         rule: "Second Tuesday in June",
-        date: fmt(getNthWeekday(2026, 6, TUE, 2)),
-        iso: isoDate(getNthWeekday(2026, 6, TUE, 2)),
+        usual: getNthWeekday(2027, 6, TUE, 2),
+        date: new Date(2027, 5, 12),
       },
     ],
   },
 ];
+
+const terms = raw.map(term => ({
+  name: term.name,
+  meetings: term.meetings.map(m => {
+    const moved = isoDate(m.usual) !== isoDate(m.date);
+    return {
+      label: m.label,
+      rule: moved ? `Usually the ${m.rule.charAt(0).toLowerCase()}${m.rule.slice(1)}` : m.rule,
+      moved,
+      date: fmt(m.date),
+      iso: isoDate(m.date),
+      note: m.note,
+    };
+  }),
+}));
 ---
 <BaseLayout title="Meetings" description="Meeting dates for Isaac Newton University Lodge No. 859.">
 
   <div class="page-header">
-    <h1>Meetings 2025 / 2026</h1>
+    <h1>Meetings 2026 / 2027</h1>
     <p>We meet six times per year across the three University of Cambridge terms</p>
   </div>
 
@@ -122,7 +138,7 @@ const terms = [
                   <span class="meeting-rule">{meeting.rule}</span>
                   <span class:list={['meeting-date', { past: meeting.iso < todayIso }]} data-date={meeting.iso}>{meeting.date}</span>
                 </div>
-                <div class="meeting-label">{meeting.label}</div>
+                <div class="meeting-label">{meeting.label}{meeting.moved && <span class="moved-tag">Moved this year</span>}</div>
                 {meeting.note && <p class="meeting-note">{meeting.note}</p>}
               </li>
             ))}
@@ -233,6 +249,17 @@ const terms = [
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
+  }
+
+  .moved-tag {
+    margin-left: 0.6rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 3px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .meeting-note {
