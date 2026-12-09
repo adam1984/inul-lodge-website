@@ -19,14 +19,22 @@ const currentPath = Astro.url.pathname;
   <link rel="icon" type="image/jpeg" href="/inul-crest.jpg" />
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="/" class="nav-brand">
-        <img src="/inul-crest.jpg" alt="Isaac Newton University Lodge" class="nav-crest" />
-        <span class="nav-brand-text">INUL No. 859</span>
+  <header class="title-bar">
+    <div class="title-inner">
+      <a href="/" class="title-brand">
+        <img src="/inul-crest.jpg" alt="Isaac Newton University Lodge crest" class="title-crest" />
+        <span class="title-text">Isaac Newton University Lodge <span class="title-sep">&ndash;</span> <span class="title-no">No. 859</span></span>
       </a>
+      <a href="https://www.cam.ac.uk" target="_blank" rel="noopener noreferrer" class="nav-cam-link" aria-label="University of Cambridge">
+        <img src="/cambridge-shield.svg" alt="University of Cambridge" class="nav-cam-crest" />
+      </a>
+    </div>
+  </header>
+
+  <nav class="link-bar" aria-label="Main">
+    <div class="link-inner">
       <input type="checkbox" id="nav-toggle" hidden />
-      <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation">&#9776;</label>
+      <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation">&#9776; Menu</label>
       <ul class="nav-links">
         <li><a href="/" class={currentPath === '/' ? 'active' : ''}>Home</a></li>
         <li><a href="/history" class={currentPath.startsWith('/history') ? 'active' : ''}>History</a></li>
@@ -36,11 +44,8 @@ const currentPath = Astro.url.pathname;
         <li><a href="/cufs" class={currentPath.startsWith('/cufs') ? 'active members-link' : 'members-link'}>CUFS</a></li>
         <li><a href="/members" class={currentPath.startsWith('/members') ? 'active members-link' : 'members-link'}>Members</a></li>
       </ul>
-      <a href="https://www.cam.ac.uk" target="_blank" rel="noopener noreferrer" class="nav-cam-link" aria-label="University of Cambridge">
-        <img src="/cambridge-shield.svg" alt="University of Cambridge" class="nav-cam-crest" />
-      </a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <main>
     <slot />
@@ -97,84 +102,85 @@ const currentPath = Astro.url.pathname;
   h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
   h1 { font-optical-sizing: auto; }
 
-  /* NAV */
-  header {
-    background: var(--white);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    border-bottom: 1px solid #e0ddd5;
-  }
+  /* TITLE BANNER */
+  .title-bar { background: var(--cambridge-blue); }
 
-  nav {
+  .title-inner {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 1.5rem 0 0;
+    padding: 0.9rem 1.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 64px;
+    gap: 1rem;
   }
 
-  .nav-brand { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+  .title-brand { text-decoration: none; display: flex; align-items: center; gap: 1rem; color: var(--navy); }
+  .title-crest { height: 76px; width: auto; border-radius: 4px; }
 
-  .nav-crest { height: 48px; width: auto; }
+  .title-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3.2vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .title-sep { opacity: 0.5; margin: 0 0.15em; }
+  .title-no { white-space: nowrap; }
 
   .nav-cam-link { display: flex; align-items: center; flex-shrink: 0; }
-  .nav-cam-crest { height: 48px; width: auto; }
+  .nav-cam-crest { height: 60px; width: auto; }
 
-  .nav-brand-text {
-    font-family: var(--font-heading);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--text);
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+  /* LINKS BANNER */
+  .link-bar {
+    background: var(--cambridge-blue);
+    border-top: 1px solid rgba(0, 33, 71, 0.18);
+    border-bottom: 1px solid rgba(0, 33, 71, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
+
+  .link-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 
   .nav-links {
     list-style: none;
     display: flex;
-    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.25rem;
   }
 
   .nav-links a {
-    color: var(--text);
+    display: block;
+    color: var(--navy);
     text-decoration: none;
     font-family: var(--font-ui);
     font-size: 1rem;
-    letter-spacing: -0.005em;
-    padding: 0.25rem 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
     font-weight: 500;
+    letter-spacing: -0.005em;
+    padding: 0.8rem 0 0.65rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
   }
 
   .nav-links a:hover,
-  .nav-links a.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .nav-links a.active { border-bottom-color: var(--navy); }
 
-  .nav-links .members-link { color: var(--cambridge-dark); }
+  .nav-links .members-link { color: #0b5f55; }
   .nav-links .members-link:hover,
-  .nav-links .members-link.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .nav-links .members-link.active { color: var(--navy); }
 
-  .nav-hamburger { display: none; cursor: pointer; color: var(--text); font-size: 1.5rem; }
+  .nav-hamburger { display: none; cursor: pointer; color: var(--navy); font-family: var(--font-ui); font-weight: 500; padding: 0.7rem 0; }
 
   @media (max-width: 700px) {
-    .nav-hamburger { display: block; }
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 64px;
-      left: 0; right: 0;
-      background: var(--white);
-      border-bottom: 1px solid #e0ddd5;
-      flex-direction: column;
-      gap: 0;
-      padding: 1rem 0;
-    }
+    .title-inner { padding: 0.7rem 1rem; }
+    .title-crest { height: 52px; }
+    .nav-cam-crest { height: 40px; }
+    .nav-hamburger { display: block; text-align: center; }
+    .nav-links { display: none; flex-direction: column; gap: 0; padding-bottom: 0.5rem; text-align: center; }
     #nav-toggle:checked ~ .nav-links { display: flex; }
-    .nav-links li { text-align: center; padding: 0.75rem; }
+    .nav-links a { padding: 0.6rem 0; }
   }
 
   /* PAGE HEADINGS */

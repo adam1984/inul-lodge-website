@@ -4,13 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Home" description="Welcome to Isaac Newton University Lodge No. 859, Cambridge.">
 
   <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-inner">
-      <h1 class="hero-title">Isaac Newton University Lodge</h1>
-      <p class="hero-subtitle">of Ancient, Free and Accepted Masons</p>
-      <p class="hero-number">No. 859</p>
-      <p class="hero-location">Cambridge</p>
-    </div>
+    <img src="/bateman-st.jpg" alt="Isaac Newton University Lodge, Cambridge" class="hero-img" />
   </section>
 
   <section class="welcome">
@@ -32,72 +26,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .hero {
-    position: relative;
-    min-height: calc(100vh - 64px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem 1.5rem;
-    background-image: url('/bateman-st.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
+  .hero { line-height: 0; }
 
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(26, 39, 68, 0.55);
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
-  }
-
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.84rem, 4.5vw, 3.45rem);
-    color: var(--white);
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-    max-width: 700px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  }
-
-  .hero-subtitle {
-    font-family: var(--font-heading);
-    font-size: clamp(1.09rem, 2.5vw, 1.49rem);
-    color: rgba(255,255,255,0.9);
-    letter-spacing: -0.015em;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    line-height: 1.15;
-  }
-
-  .hero-number {
-    font-family: var(--font-heading);
-    font-size: clamp(1.38rem, 3vw, 2.07rem);
-    color: var(--white);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    line-height: 1.15;
-  }
-
-  .hero-location {
-    font-family: var(--font-ui);
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.75);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    font-weight: 500;
+  .hero-img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 58vh, 620px);
+    object-fit: cover;
+    object-position: center;
   }
 
   .welcome {
