@@ -109,11 +109,15 @@ const currentPath = Astro.url.pathname;
     max-width: 1100px;
     margin: 0 auto;
     padding: 0.9rem 1.5rem;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
   }
+
+  /* crest + title sit in the centre column; the Cambridge shield sits on the right */
+  .title-brand { grid-column: 2; }
+  .nav-cam-link { grid-column: 3; justify-self: end; }
 
   .title-brand { text-decoration: none; display: flex; align-items: center; gap: 1rem; color: var(--navy); }
   .title-crest { height: 76px; width: auto; border-radius: 4px; }
@@ -174,7 +178,7 @@ const currentPath = Astro.url.pathname;
   .nav-hamburger { display: none; cursor: pointer; color: var(--navy); font-family: var(--font-ui); font-weight: 500; padding: 0.7rem 0; }
 
   @media (max-width: 700px) {
-    .title-inner { padding: 0.7rem 1rem; }
+    .title-inner { padding: 0.7rem 1rem; grid-template-columns: 0 auto 1fr; gap: 0.75rem; }
     .title-crest { height: 52px; }
     .nav-cam-crest { height: 40px; }
     .nav-hamburger { display: block; text-align: center; }
